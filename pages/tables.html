@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Tables - NeoBrutalism Admin</title>
+
+    <!-- Font Awesome Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- DataTables CSS -->
+    <link
+      href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.datatables.net/1.13.6/css/dataTables.tailwindcss.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- SweetAlert2 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.28/dist/sweetalert2.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom Neobrutalism CSS -->
+    <link href="../css/neobrutalism.css" rel="stylesheet" />
+
+    <!-- Tailwind Custom Config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FF6B6B",
+              secondary: "#4ECDC4",
+              accent: "#45B7D1",
+              warning: "#FFA726",
+              success: "#66BB6A",
+              danger: "#EF5350",
+              dark: "#2D3748",
+              light: "#F7FAFC",
+              "pastel-pink": "#FFE1E6",
+              "pastel-blue": "#E1F5FE",
+              "pastel-green": "#E8F5E8",
+              "pastel-yellow": "#FFF9C4",
+              "pastel-purple": "#F3E5F5",
+            },
+            boxShadow: {
+              brutal: "8px 8px 0px 0px rgba(0,0,0,1)",
+              "brutal-sm": "4px 4px 0px 0px rgba(0,0,0,1)",
+              "brutal-lg": "12px 12px 0px 0px rgba(0,0,0,1)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-pastel-green min-h-screen font-bold">
+    <!-- Main Container -->
+    <div class="flex min-h-screen">
+      <!-- Sidebar -->
+      <aside
+        id="sidebar"
+        class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r-4 border-black shadow-brutal transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out"
+      >
+        <div
+          class="flex items-center justify-center h-20 border-b-4 border-black bg-primary"
+        >
+          <h1 class="text-2xl font-black text-white">NEOBRUTALIST</h1>
+        </div>
+
+        <nav class="mt-8">
+          <ul class="space-y-2 px-4">
+            <li>
+              <a
+                href="../index.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black hover:bg-pastel-pink transition-all duration-200 rounded-lg border-2 border-transparent hover:border-black hover:shadow-brutal-sm"
+              >
+                <i class="fas fa-tachometer-alt mr-3 text-lg"></i>
+                <span class="font-bold">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="tables.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black bg-pastel-green border-2 border-black shadow-brutal-sm rounded-lg"
+              >
+                <i class="fas fa-table mr-3 text-lg"></i>
+                <span class="font-bold">Data Tables</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="charts.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black hover:bg-pastel-yellow transition-all duration-200 rounded-lg border-2 border-transparent hover:border-black hover:shadow-brutal-sm"
+              >
+                <i class="fas fa-chart-bar mr-3 text-lg"></i>
+                <span class="font-bold">Charts</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="users.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black hover:bg-secondary transition-all duration-200 rounded-lg border-2 border-transparent hover:border-black hover:shadow-brutal-sm"
+              >
+                <i class="fas fa-users mr-3 text-lg"></i>
+                <span class="font-bold">Users</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Content Area -->
+      <div class="flex-1 lg:ml-64">
+        <!-- Top Navbar -->
+        <header class="bg-white border-b-4 border-black shadow-brutal-sm">
+          <div class="px-6 py-4">
+            <div class="flex items-center justify-between">
+              <!-- Mobile menu button -->
+              <button
+                id="mobile-menu-button"
+                class="lg:hidden bg-primary text-white p-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200"
+              >
+                <i class="fas fa-bars text-lg"></i>
+              </button>
+
+              <!-- Page Title -->
+              <h1 class="text-2xl font-black text-dark">DATA TABLES</h1>
+
+              <!-- Back Button -->
+              <a
+                href="../index.html"
+                class="bg-secondary text-white px-4 py-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200 font-bold"
+              >
+                <i class="fas fa-arrow-left mr-2"></i>
+                BACK TO DASHBOARD
+              </a>
+            </div>
+          </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="p-6">
+          <!-- Users Table -->
+          <div
+            class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal mb-8"
+          >
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-2xl font-black text-dark">USER MANAGEMENT</h3>
+              <button
+                id="addUser"
+                class="bg-primary text-white px-4 py-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200 font-bold"
+              >
+                <i class="fas fa-plus mr-2"></i>
+                ADD USER
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table id="usersTable" class="display w-full">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Avatar</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Join Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Data will be populated by DataTables -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Products Table -->
+          <div
+            class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal"
+          >
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-2xl font-black text-dark">PRODUCT INVENTORY</h3>
+              <button
+                id="addProduct"
+                class="bg-warning text-white px-4 py-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200 font-bold"
+              >
+                <i class="fas fa-plus mr-2"></i>
+                ADD PRODUCT
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table id="productsTable" class="display w-full">
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Data will be populated by DataTables -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div
+      id="sidebar-overlay"
+      class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden"
+    ></div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.tailwindcss.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.28/dist/sweetalert2.all.min.js"></script>
+
+    <!-- Custom JavaScript for Tables Page -->
+    <script>
+      $(document).ready(function () {
+        // Mobile sidebar functionality
+        const $sidebar = $("#sidebar");
+        const $sidebarOverlay = $("#sidebar-overlay");
+        const $mobileMenuButton = $("#mobile-menu-button");
+
+        $mobileMenuButton.on("click", function () {
+          $sidebar.toggleClass("-translate-x-full");
+          $sidebarOverlay.toggleClass("hidden");
+        });
+
+        $sidebarOverlay.on("click", function () {
+          $sidebar.addClass("-translate-x-full");
+          $sidebarOverlay.addClass("hidden");
+        });
+
+        // Users table data
+        const usersData = [
+          [
+            "001",
+            "",
+            "John Doe",
+            "john@example.com",
+            "Admin",
+            "Active",
+            "2024-01-15",
+            "",
+          ],
+          [
+            "002",
+            "",
+            "Jane Smith",
+            "jane@example.com",
+            "Manager",
+            "Active",
+            "2024-01-14",
+            "",
+          ],
+          [
+            "003",
+            "",
+            "Mike Johnson",
+            "mike@example.com",
+            "User",
+            "Inactive",
+            "2024-01-13",
+            "",
+          ],
+          [
+            "004",
+            "",
+            "Sarah Wilson",
+            "sarah@example.com",
+            "Editor",
+            "Active",
+            "2024-01-12",
+            "",
+          ],
+          [
+            "005",
+            "",
+            "David Brown",
+            "david@example.com",
+            "User",
+            "Pending",
+            "2024-01-11",
+            "",
+          ],
+        ];
+
+        // Products table data
+        const productsData = [
+          [
+            "PRD-001",
+            "Premium Package",
+            "Software",
+            "$299.99",
+            "25",
+            "Active",
+            "2024-01-15",
+            "",
+          ],
+          [
+            "PRD-002",
+            "Basic Package",
+            "Software",
+            "$99.99",
+            "50",
+            "Active",
+            "2024-01-14",
+            "",
+          ],
+          [
+            "PRD-003",
+            "Enterprise Package",
+            "Software",
+            "$599.99",
+            "10",
+            "Active",
+            "2024-01-13",
+            "",
+          ],
+          [
+            "PRD-004",
+            "Starter Kit",
+            "Hardware",
+            "$49.99",
+            "0",
+            "Out of Stock",
+            "2024-01-12",
+            "",
+          ],
+          [
+            "PRD-005",
+            "Pro Tools",
+            "Software",
+            "$199.99",
+            "15",
+            "Active",
+            "2024-01-11",
+            "",
+          ],
+        ];
+
+        // Initialize Users Table
+        $("#usersTable").DataTable({
+          data: usersData,
+          pageLength: 10,
+          responsive: true,
+          columnDefs: [
+            {
+              targets: 1, // Avatar column
+              render: function (data, type, row) {
+                const initial = row[2].charAt(0);
+                return `<div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center border-2 border-black font-bold">${initial}</div>`;
+              },
+            },
+            {
+              targets: 4, // Role column
+              render: function (data, type, row) {
+                let roleClass = "";
+                switch (data.toLowerCase()) {
+                  case "admin":
+                    roleClass = "status-completed";
+                    break;
+                  case "manager":
+                    roleClass = "status-processing";
+                    break;
+                  case "editor":
+                    roleClass = "status-pending";
+                    break;
+                  default:
+                    roleClass = "status-cancelled";
+                }
+                return `<span class="status-badge ${roleClass}">${data}</span>`;
+              },
+            },
+            {
+              targets: 5, // Status column
+              render: function (data, type, row) {
+                let statusClass = "";
+                switch (data.toLowerCase()) {
+                  case "active":
+                    statusClass = "status-completed";
+                    break;
+                  case "inactive":
+                    statusClass = "status-cancelled";
+                    break;
+                  case "pending":
+                    statusClass = "status-pending";
+                    break;
+                }
+                return `<span class="status-badge ${statusClass}">${data}</span>`;
+              },
+            },
+            {
+              targets: 7, // Actions column
+              render: function (data, type, row) {
+                return `
+                                <a href="#" class="action-btn action-btn-primary" onclick="viewUser('${row[0]}')">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="#" class="action-btn action-btn-secondary" onclick="editUser('${row[0]}')">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="#" class="action-btn action-btn-danger" onclick="deleteUser('${row[0]}')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            `;
+              },
+            },
+          ],
+        });
+
+        // Initialize Products Table
+        $("#productsTable").DataTable({
+          data: productsData,
+          pageLength: 10,
+          responsive: true,
+          columnDefs: [
+            {
+              targets: 4, // Stock column
+              render: function (data, type, row) {
+                const stock = parseInt(data);
+                let stockClass = "";
+                if (stock === 0) {
+                  stockClass = "text-danger font-bold";
+                } else if (stock < 10) {
+                  stockClass = "text-warning font-bold";
+                } else {
+                  stockClass = "text-success font-bold";
+                }
+                return `<span class="${stockClass}">${stock}</span>`;
+              },
+            },
+            {
+              targets: 5, // Status column
+              render: function (data, type, row) {
+                let statusClass = "";
+                switch (data.toLowerCase()) {
+                  case "active":
+                    statusClass = "status-completed";
+                    break;
+                  case "out of stock":
+                    statusClass = "status-cancelled";
+                    break;
+                  case "discontinued":
+                    statusClass = "status-cancelled";
+                    break;
+                }
+                return `<span class="status-badge ${statusClass}">${data}</span>`;
+              },
+            },
+            {
+              targets: 7, // Actions column
+              render: function (data, type, row) {
+                return `
+                                <a href="#" class="action-btn action-btn-primary" onclick="viewProduct('${row[0]}')">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="#" class="action-btn action-btn-secondary" onclick="editProduct('${row[0]}')">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="#" class="action-btn action-btn-danger" onclick="deleteProduct('${row[0]}')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            `;
+              },
+            },
+          ],
+        });
+
+        // Action functions (placeholder)
+        window.viewUser = function (id) {
+          Swal.fire({
+            title: "USER DETAILS",
+            text: `Viewing user with ID: ${id}`,
+            icon: "info",
+          });
+        };
+
+        window.editUser = function (id) {
+          Swal.fire({
+            title: "EDIT USER",
+            text: `Editing user with ID: ${id}`,
+            icon: "info",
+          });
+        };
+
+        window.deleteUser = function (id) {
+          Swal.fire({
+            title: "DELETE USER?",
+            text: `Are you sure you want to delete user ${id}?`,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "YES, DELETE!",
+          });
+        };
+
+        window.viewProduct = function (sku) {
+          Swal.fire({
+            title: "PRODUCT DETAILS",
+            text: `Viewing product with SKU: ${sku}`,
+            icon: "info",
+          });
+        };
+
+        window.editProduct = function (sku) {
+          Swal.fire({
+            title: "EDIT PRODUCT",
+            text: `Editing product with SKU: ${sku}`,
+            icon: "info",
+          });
+        };
+
+        window.deleteProduct = function (sku) {
+          Swal.fire({
+            title: "DELETE PRODUCT?",
+            text: `Are you sure you want to delete product ${sku}?`,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "YES, DELETE!",
+          });
+        };
+      });
+    </script>
+  </body>
+</html>

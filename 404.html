@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 - Page Not Found - NeoBrutalism Admin</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+
+    <!-- Font Awesome Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Local CSS -->
+    <link href="dist/output.css" rel="stylesheet" />
+
+    <!-- SweetAlert2 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.28/dist/sweetalert2.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom Neobrutalism CSS -->
+    <link href="css/neobrutalism.css" rel="stylesheet" />
+
+    <!-- Tailwind Custom Config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FF6B6B",
+              secondary: "#4ECDC4",
+              accent: "#FFE66D",
+              success: "#6BCB77",
+              warning: "#FFA726",
+              danger: "#EF476F",
+              dark: "#2D3748",
+              "pastel-pink": "#FFD1DC",
+              "pastel-blue": "#A2D2FF",
+              "pastel-green": "#B5EAD7",
+              "pastel-yellow": "#FEEAA1",
+            },
+            boxShadow: {
+              brutal: "8px 8px 0 0 rgba(0, 0, 0, 1)",
+              "brutal-sm": "4px 4px 0 0 rgba(0, 0, 0, 1)",
+              "brutal-lg": "12px 12px 0 0 rgba(0, 0, 0, 1)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-pastel-pink min-h-screen font-bold flex items-center justify-center p-6"
+  >
+    <div class="w-full max-w-3xl text-center">
+      <!-- Error Container -->
+      <div
+        class="bg-white p-10 rounded-lg border-4 border-black shadow-brutal mb-8"
+      >
+        <!-- Error Code -->
+        <div class="text-center mb-8">
+          <div class="flex justify-center">
+            <div class="relative">
+              <div
+                class="text-9xl font-black text-primary stroke-black"
+                style="text-shadow: 6px 6px 0 #000"
+              >
+                404
+              </div>
+              <div
+                class="absolute -top-4 -right-4 bg-warning text-white text-xl p-2 border-3 border-black shadow-brutal-sm transform rotate-12 font-black"
+              >
+                ERROR!
+              </div>
+            </div>
+          </div>
+
+          <h1 class="text-4xl font-black text-dark mt-6">PAGE NOT FOUND</h1>
+          <div
+            class="w-32 h-3 bg-primary mx-auto my-6 border-2 border-black"
+          ></div>
+          <p class="text-xl text-gray-600 font-bold mb-8">
+            Oops! The page you're looking for took a wrong turn in cyberspace.
+          </p>
+
+          <!-- Brutalist Illustration -->
+          <div class="flex justify-center mb-8">
+            <div
+              class="w-64 h-64 bg-pastel-blue rounded-lg border-4 border-black shadow-brutal flex items-center justify-center relative overflow-hidden"
+            >
+              <!-- Broken Link Illustration - Brutalist Style -->
+              <div
+                class="absolute w-20 h-20 bg-primary border-4 border-black rounded-full left-6 top-10"
+              ></div>
+              <div
+                class="absolute w-20 h-20 bg-primary border-4 border-black rounded-full right-6 top-10"
+              ></div>
+              <div
+                class="absolute w-12 h-24 bg-dark border-4 border-black transform rotate-45 left-16 top-28"
+              ></div>
+              <div
+                class="absolute w-12 h-24 bg-dark border-4 border-black transform -rotate-45 right-16 top-28"
+              ></div>
+              <div
+                class="absolute w-full h-8 bg-danger border-t-4 border-black bottom-12"
+              ></div>
+              <div class="absolute text-4xl font-black bottom-4 text-dark">
+                :(
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a
+              href="index.html"
+              class="bg-primary text-white py-4 px-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-sm transform hover:translate-y-1 active:translate-y-2 active:shadow-none font-black text-lg transition-all duration-200 flex items-center justify-center"
+            >
+              <i class="fas fa-home mr-2"></i>
+              GO TO DASHBOARD
+            </a>
+            <a
+              href="javascript:history.back()"
+              class="bg-secondary text-white py-4 px-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-sm transform hover:translate-y-1 active:translate-y-2 active:shadow-none font-black text-lg transition-all duration-200 flex items-center justify-center"
+            >
+              <i class="fas fa-arrow-left mr-2"></i>
+              GO BACK
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Box -->
+      <div class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal">
+        <h3 class="text-xl font-black text-dark mb-4">SEARCH FOR SOMETHING?</h3>
+        <div class="flex">
+          <input
+            type="text"
+            class="flex-1 p-4 border-3 border-black rounded-l-lg font-bold bg-pastel-yellow focus:ring-0 focus:outline-none"
+            placeholder="Try searching..."
+          />
+          <button
+            class="bg-primary text-white p-4 rounded-r-lg border-t-3 border-r-3 border-b-3 border-black font-black"
+          >
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="mt-12 text-center">
+        <p class="text-gray-600 font-bold">
+          &copy; 2024 NeoBrutalism Admin. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        // Easter egg
+        const errorCode = $(".text-9xl");
+        errorCode.on("click", function () {
+          $(this).addClass("shake-animation");
+          setTimeout(() => {
+            $(this).removeClass("shake-animation");
+          }, 1000);
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Management - NeoBrutalism Admin</title>
+
+    <!-- Font Awesome Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- SweetAlert2 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.28/dist/sweetalert2.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom Neobrutalism CSS -->
+    <link href="../css/neobrutalism.css" rel="stylesheet" />
+
+    <!-- Tailwind Custom Config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FF6B6B",
+              secondary: "#4ECDC4",
+              accent: "#45B7D1",
+              warning: "#FFA726",
+              success: "#66BB6A",
+              danger: "#EF5350",
+              dark: "#2D3748",
+              light: "#F7FAFC",
+              "pastel-pink": "#FFE1E6",
+              "pastel-blue": "#E1F5FE",
+              "pastel-green": "#E8F5E8",
+              "pastel-yellow": "#FFF9C4",
+              "pastel-purple": "#F3E5F5",
+            },
+            boxShadow: {
+              brutal: "8px 8px 0px 0px rgba(0,0,0,1)",
+              "brutal-sm": "4px 4px 0px 0px rgba(0,0,0,1)",
+              "brutal-lg": "12px 12px 0px 0px rgba(0,0,0,1)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-pastel-purple min-h-screen font-bold">
+    <!-- Main Container -->
+    <div class="flex min-h-screen">
+      <!-- Sidebar -->
+      <aside
+        id="sidebar"
+        class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r-4 border-black shadow-brutal transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out"
+      >
+        <div
+          class="flex items-center justify-center h-20 border-b-4 border-black bg-primary"
+        >
+          <h1 class="text-2xl font-black text-white">NEOBRUTALIST</h1>
+        </div>
+
+        <nav class="mt-8">
+          <ul class="space-y-2 px-4">
+            <li>
+              <a
+                href="../index.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black hover:bg-pastel-pink transition-all duration-200 rounded-lg border-2 border-transparent hover:border-black hover:shadow-brutal-sm"
+              >
+                <i class="fas fa-tachometer-alt mr-3 text-lg"></i>
+                <span class="font-bold">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="tables.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black hover:bg-pastel-green transition-all duration-200 rounded-lg border-2 border-transparent hover:border-black hover:shadow-brutal-sm"
+              >
+                <i class="fas fa-table mr-3 text-lg"></i>
+                <span class="font-bold">Data Tables</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="charts.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black hover:bg-pastel-yellow transition-all duration-200 rounded-lg border-2 border-transparent hover:border-black hover:shadow-brutal-sm"
+              >
+                <i class="fas fa-chart-bar mr-3 text-lg"></i>
+                <span class="font-bold">Charts</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="users.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black bg-pastel-purple border-2 border-black shadow-brutal-sm rounded-lg"
+              >
+                <i class="fas fa-users mr-3 text-lg"></i>
+                <span class="font-bold">Users</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Content Area -->
+      <div class="flex-1 lg:ml-64">
+        <!-- Top Navbar -->
+        <header class="bg-white border-b-4 border-black shadow-brutal-sm">
+          <div class="px-6 py-4">
+            <div class="flex items-center justify-between">
+              <!-- Mobile menu button -->
+              <button
+                id="mobile-menu-button"
+                class="lg:hidden bg-primary text-white p-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200"
+              >
+                <i class="fas fa-bars text-lg"></i>
+              </button>
+
+              <!-- Page Title -->
+              <h1 class="text-2xl font-black text-dark">USER MANAGEMENT</h1>
+
+              <!-- Back Button -->
+              <a
+                href="../index.html"
+                class="bg-secondary text-white px-4 py-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200 font-bold"
+              >
+                <i class="fas fa-arrow-left mr-2"></i>
+                BACK TO DASHBOARD
+              </a>
+            </div>
+          </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="p-6">
+          <!-- User Stats -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-bold text-gray-600 uppercase">
+                    Total Users
+                  </p>
+                  <p class="text-3xl font-black text-dark">2,547</p>
+                </div>
+                <div class="bg-primary p-4 rounded-lg border-3 border-black">
+                  <i class="fas fa-users text-2xl text-white"></i>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-bold text-gray-600 uppercase">
+                    Active Users
+                  </p>
+                  <p class="text-3xl font-black text-dark">2,234</p>
+                </div>
+                <div class="bg-success p-4 rounded-lg border-3 border-black">
+                  <i class="fas fa-user-check text-2xl text-white"></i>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-bold text-gray-600 uppercase">
+                    New This Month
+                  </p>
+                  <p class="text-3xl font-black text-dark">423</p>
+                </div>
+                <div class="bg-accent p-4 rounded-lg border-3 border-black">
+                  <i class="fas fa-user-plus text-2xl text-white"></i>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-bold text-gray-600 uppercase">
+                    Admin Users
+                  </p>
+                  <p class="text-3xl font-black text-dark">12</p>
+                </div>
+                <div class="bg-warning p-4 rounded-lg border-3 border-black">
+                  <i class="fas fa-user-shield text-2xl text-white"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Actions -->
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-8">
+            <button
+              id="addNewUser"
+              class="bg-primary text-white py-3 px-4 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black transition-all duration-300 hover:-translate-y-2"
+            >
+              <i class="fas fa-plus mr-2"></i>
+              ADD USER
+            </button>
+            <button
+              id="importUsers"
+              class="bg-secondary text-white py-3 px-4 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black transition-all duration-300 hover:-translate-y-2"
+            >
+              <i class="fas fa-upload mr-2"></i>
+              IMPORT
+            </button>
+            <button
+              id="exportUsers"
+              class="bg-warning text-white py-3 px-4 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black transition-all duration-300 hover:-translate-y-2"
+            >
+              <i class="fas fa-download mr-2"></i>
+              EXPORT
+            </button>
+            <button
+              id="bulkActions"
+              class="bg-accent text-white py-3 px-4 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black transition-all duration-300 hover:-translate-y-2"
+            >
+              <i class="fas fa-list mr-2"></i>
+              BULK ACTIONS
+            </button>
+            <button
+              id="userSettings"
+              class="bg-danger text-white py-3 px-4 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black transition-all duration-300 hover:-translate-y-2"
+            >
+              <i class="fas fa-cog mr-2"></i>
+              SETTINGS
+            </button>
+          </div>
+
+          <!-- User Grid -->
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8"
+          >
+            <!-- User Card 1 -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <div class="text-center mb-4">
+                <div
+                  class="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto border-4 border-black mb-4"
+                >
+                  <i class="fas fa-user text-3xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-black text-dark">John Doe</h3>
+                <p class="text-gray-600 font-bold">john.doe@example.com</p>
+                <span class="status-badge status-completed mt-2">ADMIN</span>
+              </div>
+              <div class="space-y-2 text-sm font-bold">
+                <p><span class="text-gray-600">Joined:</span> Jan 15, 2024</p>
+                <p>
+                  <span class="text-gray-600">Last Login:</span> 2 hours ago
+                </p>
+                <p>
+                  <span class="text-gray-600">Status:</span>
+                  <span class="text-success">Active</span>
+                </p>
+              </div>
+              <div class="flex space-x-2 mt-4">
+                <button
+                  class="action-btn action-btn-primary flex-1"
+                  onclick="viewUser('John Doe')"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button
+                  class="action-btn action-btn-secondary flex-1"
+                  onclick="editUser('John Doe')"
+                >
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button
+                  class="action-btn action-btn-danger flex-1"
+                  onclick="deleteUser('John Doe')"
+                >
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- User Card 2 -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <div class="text-center mb-4">
+                <div
+                  class="w-20 h-20 bg-secondary rounded-full flex items-center justify-center mx-auto border-4 border-black mb-4"
+                >
+                  <i class="fas fa-user text-3xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-black text-dark">Jane Smith</h3>
+                <p class="text-gray-600 font-bold">jane.smith@example.com</p>
+                <span class="status-badge status-processing mt-2">MANAGER</span>
+              </div>
+              <div class="space-y-2 text-sm font-bold">
+                <p><span class="text-gray-600">Joined:</span> Feb 10, 2024</p>
+                <p><span class="text-gray-600">Last Login:</span> 1 day ago</p>
+                <p>
+                  <span class="text-gray-600">Status:</span>
+                  <span class="text-success">Active</span>
+                </p>
+              </div>
+              <div class="flex space-x-2 mt-4">
+                <button
+                  class="action-btn action-btn-primary flex-1"
+                  onclick="viewUser('Jane Smith')"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button
+                  class="action-btn action-btn-secondary flex-1"
+                  onclick="editUser('Jane Smith')"
+                >
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button
+                  class="action-btn action-btn-danger flex-1"
+                  onclick="deleteUser('Jane Smith')"
+                >
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- User Card 3 -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <div class="text-center mb-4">
+                <div
+                  class="w-20 h-20 bg-warning rounded-full flex items-center justify-center mx-auto border-4 border-black mb-4"
+                >
+                  <i class="fas fa-user text-3xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-black text-dark">Mike Johnson</h3>
+                <p class="text-gray-600 font-bold">mike.johnson@example.com</p>
+                <span class="status-badge status-cancelled mt-2">USER</span>
+              </div>
+              <div class="space-y-2 text-sm font-bold">
+                <p><span class="text-gray-600">Joined:</span> Mar 5, 2024</p>
+                <p><span class="text-gray-600">Last Login:</span> 1 week ago</p>
+                <p>
+                  <span class="text-gray-600">Status:</span>
+                  <span class="text-danger">Inactive</span>
+                </p>
+              </div>
+              <div class="flex space-x-2 mt-4">
+                <button
+                  class="action-btn action-btn-primary flex-1"
+                  onclick="viewUser('Mike Johnson')"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button
+                  class="action-btn action-btn-secondary flex-1"
+                  onclick="editUser('Mike Johnson')"
+                >
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button
+                  class="action-btn action-btn-danger flex-1"
+                  onclick="deleteUser('Mike Johnson')"
+                >
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- User Card 4 -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <div class="text-center mb-4">
+                <div
+                  class="w-20 h-20 bg-accent rounded-full flex items-center justify-center mx-auto border-4 border-black mb-4"
+                >
+                  <i class="fas fa-user text-3xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-black text-dark">Sarah Wilson</h3>
+                <p class="text-gray-600 font-bold">sarah.wilson@example.com</p>
+                <span class="status-badge status-pending mt-2">EDITOR</span>
+              </div>
+              <div class="space-y-2 text-sm font-bold">
+                <p><span class="text-gray-600">Joined:</span> Apr 12, 2024</p>
+                <p>
+                  <span class="text-gray-600">Last Login:</span> 5 hours ago
+                </p>
+                <p>
+                  <span class="text-gray-600">Status:</span>
+                  <span class="text-success">Active</span>
+                </p>
+              </div>
+              <div class="flex space-x-2 mt-4">
+                <button
+                  class="action-btn action-btn-primary flex-1"
+                  onclick="viewUser('Sarah Wilson')"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button
+                  class="action-btn action-btn-secondary flex-1"
+                  onclick="editUser('Sarah Wilson')"
+                >
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button
+                  class="action-btn action-btn-danger flex-1"
+                  onclick="deleteUser('Sarah Wilson')"
+                >
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- User Card 5 -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <div class="text-center mb-4">
+                <div
+                  class="w-20 h-20 bg-success rounded-full flex items-center justify-center mx-auto border-4 border-black mb-4"
+                >
+                  <i class="fas fa-user text-3xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-black text-dark">David Brown</h3>
+                <p class="text-gray-600 font-bold">david.brown@example.com</p>
+                <span class="status-badge status-cancelled mt-2">USER</span>
+              </div>
+              <div class="space-y-2 text-sm font-bold">
+                <p><span class="text-gray-600">Joined:</span> May 8, 2024</p>
+                <p><span class="text-gray-600">Last Login:</span> 3 days ago</p>
+                <p>
+                  <span class="text-gray-600">Status:</span>
+                  <span class="text-success">Active</span>
+                </p>
+              </div>
+              <div class="flex space-x-2 mt-4">
+                <button
+                  class="action-btn action-btn-primary flex-1"
+                  onclick="viewUser('David Brown')"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button
+                  class="action-btn action-btn-secondary flex-1"
+                  onclick="editUser('David Brown')"
+                >
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button
+                  class="action-btn action-btn-danger flex-1"
+                  onclick="deleteUser('David Brown')"
+                >
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- User Card 6 -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <div class="text-center mb-4">
+                <div
+                  class="w-20 h-20 bg-danger rounded-full flex items-center justify-center mx-auto border-4 border-black mb-4"
+                >
+                  <i class="fas fa-user text-3xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-black text-dark">Emily Davis</h3>
+                <p class="text-gray-600 font-bold">emily.davis@example.com</p>
+                <span class="status-badge status-pending mt-2">PENDING</span>
+              </div>
+              <div class="space-y-2 text-sm font-bold">
+                <p><span class="text-gray-600">Joined:</span> Jun 20, 2024</p>
+                <p><span class="text-gray-600">Last Login:</span> Never</p>
+                <p>
+                  <span class="text-gray-600">Status:</span>
+                  <span class="text-warning">Pending</span>
+                </p>
+              </div>
+              <div class="flex space-x-2 mt-4">
+                <button
+                  class="action-btn action-btn-primary flex-1"
+                  onclick="viewUser('Emily Davis')"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button
+                  class="action-btn action-btn-secondary flex-1"
+                  onclick="editUser('Emily Davis')"
+                >
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button
+                  class="action-btn action-btn-danger flex-1"
+                  onclick="deleteUser('Emily Davis')"
+                >
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="flex justify-center items-center space-x-4">
+            <button
+              class="bg-secondary text-white px-4 py-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200 font-bold"
+            >
+              <i class="fas fa-chevron-left mr-2"></i>
+              PREVIOUS
+            </button>
+
+            <div class="flex space-x-2">
+              <button
+                class="bg-primary text-white w-10 h-10 rounded-lg border-2 border-black shadow-brutal-sm font-bold"
+              >
+                1
+              </button>
+              <button
+                class="bg-white text-black w-10 h-10 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200 font-bold"
+              >
+                2
+              </button>
+              <button
+                class="bg-white text-black w-10 h-10 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200 font-bold"
+              >
+                3
+              </button>
+              <button
+                class="bg-white text-black w-10 h-10 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200 font-bold"
+              >
+                ...
+              </button>
+              <button
+                class="bg-white text-black w-10 h-10 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200 font-bold"
+              >
+                10
+              </button>
+            </div>
+
+            <button
+              class="bg-secondary text-white px-4 py-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200 font-bold"
+            >
+              NEXT
+              <i class="fas fa-chevron-right ml-2"></i>
+            </button>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div
+      id="sidebar-overlay"
+      class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden"
+    ></div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.28/dist/sweetalert2.all.min.js"></script>
+
+    <!-- Custom JavaScript for Users Page -->
+    <script>
+      $(document).ready(function () {
+        // Mobile sidebar functionality
+        const $sidebar = $("#sidebar");
+        const $sidebarOverlay = $("#sidebar-overlay");
+        const $mobileMenuButton = $("#mobile-menu-button");
+
+        $mobileMenuButton.on("click", function () {
+          $sidebar.toggleClass("-translate-x-full");
+          $sidebarOverlay.toggleClass("hidden");
+        });
+
+        $sidebarOverlay.on("click", function () {
+          $sidebar.addClass("-translate-x-full");
+          $sidebarOverlay.addClass("hidden");
+        });
+
+        // SweetAlert2 Config
+        const SwalConfig = {
+          customClass: {
+            popup: "swal2-brutal-popup",
+            title: "swal2-brutal-title",
+            content: "swal2-brutal-content",
+            confirmButton: "swal2-brutal-confirm",
+            cancelButton: "swal2-brutal-cancel",
+          },
+          buttonsStyling: false,
+        };
+
+        // User action functions
+        window.viewUser = function (name) {
+          Swal.fire({
+            ...SwalConfig,
+            title: "USER PROFILE",
+            html: `
+                        <div class="text-left space-y-4">
+                            <div class="flex items-center space-x-4 mb-6">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center border-4 border-black">
+                                    <i class="fas fa-user text-2xl text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-black">${name}</h3>
+                                    <p class="text-gray-600 font-bold">${name
+                                      .toLowerCase()
+                                      .replace(" ", ".")}@example.com</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="font-bold">Role:</p>
+                                    <p class="text-gray-600">Admin</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold">Status:</p>
+                                    <p class="text-success">Active</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold">Joined:</p>
+                                    <p class="text-gray-600">Jan 15, 2024</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold">Last Login:</p>
+                                    <p class="text-gray-600">2 hours ago</p>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="font-bold mb-2">Permissions:</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="status-badge status-completed">Read</span>
+                                    <span class="status-badge status-completed">Write</span>
+                                    <span class="status-badge status-completed">Delete</span>
+                                    <span class="status-badge status-processing">Admin</span>
+                                </div>
+                            </div>
+                        </div>
+                    `,
+            confirmButtonText: "CLOSE",
+            width: 600,
+          });
+        };
+
+        window.editUser = function (name) {
+          Swal.fire({
+            ...SwalConfig,
+            title: "EDIT USER",
+            html: `
+                        <div class="text-left space-y-4">
+                            <div>
+                                <label class="block font-bold mb-2">Full Name:</label>
+                                <input type="text" value="${name}" class="w-full p-3 border-3 border-black rounded-lg font-bold">
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-2">Email:</label>
+                                <input type="email" value="${name
+                                  .toLowerCase()
+                                  .replace(
+                                    " ",
+                                    "."
+                                  )}@example.com" class="w-full p-3 border-3 border-black rounded-lg font-bold">
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-2">Role:</label>
+                                <select class="w-full p-3 border-3 border-black rounded-lg font-bold">
+                                    <option>Admin</option>
+                                    <option>Manager</option>
+                                    <option>Editor</option>
+                                    <option>User</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-2">Status:</label>
+                                <select class="w-full p-3 border-3 border-black rounded-lg font-bold">
+                                    <option>Active</option>
+                                    <option>Inactive</option>
+                                    <option>Pending</option>
+                                    <option>Suspended</option>
+                                </select>
+                            </div>
+                        </div>
+                    `,
+            confirmButtonText: "SAVE CHANGES",
+            showCancelButton: true,
+            cancelButtonText: "CANCEL",
+            width: 600,
+          }).then((result) => {
+            if (result.isConfirmed) {
+              Swal.fire({
+                ...SwalConfig,
+                icon: "success",
+                title: "USER UPDATED!",
+                text: "User information has been updated successfully.",
+                timer: 2000,
+              });
+            }
+          });
+        };
+
+        window.deleteUser = function (name) {
+          Swal.fire({
+            ...SwalConfig,
+            icon: "warning",
+            title: "DELETE USER?",
+            text: `Are you sure you want to delete ${name}? This action cannot be undone!`,
+            confirmButtonText: "YES, DELETE!",
+            showCancelButton: true,
+            cancelButtonText: "CANCEL",
+            confirmButtonColor: "#EF5350",
+          }).then((result) => {
+            if (result.isConfirmed) {
+              Swal.fire({
+                ...SwalConfig,
+                icon: "success",
+                title: "USER DELETED!",
+                text: "User has been deleted successfully.",
+                timer: 2000,
+              });
+            }
+          });
+        };
+
+        // Action button handlers
+        $("#addNewUser").on("click", function () {
+          Swal.fire({
+            ...SwalConfig,
+            title: "ADD NEW USER",
+            html: `
+                        <div class="text-left space-y-4">
+                            <div>
+                                <label class="block font-bold mb-2">Full Name:</label>
+                                <input type="text" placeholder="Enter full name" class="w-full p-3 border-3 border-black rounded-lg font-bold">
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-2">Email:</label>
+                                <input type="email" placeholder="Enter email address" class="w-full p-3 border-3 border-black rounded-lg font-bold">
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-2">Password:</label>
+                                <input type="password" placeholder="Enter password" class="w-full p-3 border-3 border-black rounded-lg font-bold">
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-2">Role:</label>
+                                <select class="w-full p-3 border-3 border-black rounded-lg font-bold">
+                                    <option>User</option>
+                                    <option>Editor</option>
+                                    <option>Manager</option>
+                                    <option>Admin</option>
+                                </select>
+                            </div>
+                        </div>
+                    `,
+            confirmButtonText: "CREATE USER",
+            showCancelButton: true,
+            cancelButtonText: "CANCEL",
+            width: 600,
+          }).then((result) => {
+            if (result.isConfirmed) {
+              Swal.fire({
+                ...SwalConfig,
+                icon: "success",
+                title: "USER CREATED!",
+                text: "New user has been created successfully.",
+                timer: 2000,
+              });
+            }
+          });
+        });
+
+        $("#importUsers").on("click", function () {
+          Swal.fire({
+            ...SwalConfig,
+            title: "IMPORT USERS",
+            html: `
+                        <div class="text-left space-y-4">
+                            <p class="font-bold">Select a CSV file to import users:</p>
+                            <input type="file" accept=".csv" class="w-full p-3 border-3 border-black rounded-lg font-bold">
+                            <div class="bg-pastel-yellow p-4 border-2 border-black rounded-lg">
+                                <p class="font-bold text-sm">CSV Format:</p>
+                                <p class="text-sm">name,email,role,status</p>
+                                <p class="text-sm">John Doe,john@example.com,Admin,Active</p>
+                            </div>
+                        </div>
+                    `,
+            confirmButtonText: "IMPORT",
+            showCancelButton: true,
+            cancelButtonText: "CANCEL",
+            width: 600,
+          });
+        });
+
+        $("#exportUsers").on("click", function () {
+          Swal.fire({
+            ...SwalConfig,
+            title: "EXPORT USERS",
+            text: "Choose export format:",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "CSV",
+            cancelButtonText: "Excel",
+          }).then((result) => {
+            if (result.isConfirmed) {
+              Swal.fire({
+                ...SwalConfig,
+                icon: "success",
+                title: "EXPORTING...",
+                text: "Your CSV file will be downloaded shortly.",
+                timer: 2000,
+              });
+            } else if (result.dismiss === Swal.DismissReason.cancel) {
+              Swal.fire({
+                ...SwalConfig,
+                icon: "success",
+                title: "EXPORTING...",
+                text: "Your Excel file will be downloaded shortly.",
+                timer: 2000,
+              });
+            }
+          });
+        });
+
+        $("#bulkActions").on("click", function () {
+          Swal.fire({
+            ...SwalConfig,
+            title: "BULK ACTIONS",
+            html: `
+                        <div class="text-left space-y-4">
+                            <p class="font-bold">Select action to perform on selected users:</p>
+                            <select class="w-full p-3 border-3 border-black rounded-lg font-bold">
+                                <option>Activate Users</option>
+                                <option>Deactivate Users</option>
+                                <option>Change Role</option>
+                                <option>Send Email</option>
+                                <option>Delete Users</option>
+                            </select>
+                            <div class="bg-pastel-pink p-4 border-2 border-black rounded-lg">
+                                <p class="font-bold text-sm text-danger">⚠️ Warning:</p>
+                                <p class="text-sm">Bulk actions affect multiple users at once. Use with caution.</p>
+                            </div>
+                        </div>
+                    `,
+            confirmButtonText: "EXECUTE",
+            showCancelButton: true,
+            cancelButtonText: "CANCEL",
+            width: 600,
+          });
+        });
+
+        $("#userSettings").on("click", function () {
+          Swal.fire({
+            ...SwalConfig,
+            title: "USER SETTINGS",
+            html: `
+                        <div class="text-left space-y-4">
+                            <div>
+                                <label class="block font-bold mb-2">Default Role for New Users:</label>
+                                <select class="w-full p-3 border-3 border-black rounded-lg font-bold">
+                                    <option>User</option>
+                                    <option>Editor</option>
+                                    <option>Manager</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-2">Password Requirements:</label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" checked class="mr-2"> Minimum 8 characters
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" checked class="mr-2"> Require special characters
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2"> Require two-factor authentication
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    `,
+            confirmButtonText: "SAVE SETTINGS",
+            showCancelButton: true,
+            cancelButtonText: "CANCEL",
+            width: 600,
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

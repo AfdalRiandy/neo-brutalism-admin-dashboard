@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Charts - NeoBrutalism Admin</title>
+
+    <!-- Font Awesome Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- SweetAlert2 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.28/dist/sweetalert2.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom Neobrutalism CSS -->
+    <link href="../css/neobrutalism.css" rel="stylesheet" />
+
+    <!-- Tailwind Custom Config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FF6B6B",
+              secondary: "#4ECDC4",
+              accent: "#45B7D1",
+              warning: "#FFA726",
+              success: "#66BB6A",
+              danger: "#EF5350",
+              dark: "#2D3748",
+              light: "#F7FAFC",
+              "pastel-pink": "#FFE1E6",
+              "pastel-blue": "#E1F5FE",
+              "pastel-green": "#E8F5E8",
+              "pastel-yellow": "#FFF9C4",
+              "pastel-purple": "#F3E5F5",
+            },
+            boxShadow: {
+              brutal: "8px 8px 0px 0px rgba(0,0,0,1)",
+              "brutal-sm": "4px 4px 0px 0px rgba(0,0,0,1)",
+              "brutal-lg": "12px 12px 0px 0px rgba(0,0,0,1)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-pastel-yellow min-h-screen font-bold">
+    <!-- Main Container -->
+    <div class="flex min-h-screen">
+      <!-- Sidebar -->
+      <aside
+        id="sidebar"
+        class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r-4 border-black shadow-brutal transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out"
+      >
+        <div
+          class="flex items-center justify-center h-20 border-b-4 border-black bg-primary"
+        >
+          <h1 class="text-2xl font-black text-white">NEOBRUTALIST</h1>
+        </div>
+
+        <nav class="mt-8">
+          <ul class="space-y-2 px-4">
+            <li>
+              <a
+                href="../index.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black hover:bg-pastel-pink transition-all duration-200 rounded-lg border-2 border-transparent hover:border-black hover:shadow-brutal-sm"
+              >
+                <i class="fas fa-tachometer-alt mr-3 text-lg"></i>
+                <span class="font-bold">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="tables.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black hover:bg-pastel-green transition-all duration-200 rounded-lg border-2 border-transparent hover:border-black hover:shadow-brutal-sm"
+              >
+                <i class="fas fa-table mr-3 text-lg"></i>
+                <span class="font-bold">Data Tables</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="charts.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black bg-pastel-yellow border-2 border-black shadow-brutal-sm rounded-lg"
+              >
+                <i class="fas fa-chart-bar mr-3 text-lg"></i>
+                <span class="font-bold">Charts</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="users.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black hover:bg-secondary transition-all duration-200 rounded-lg border-2 border-transparent hover:border-black hover:shadow-brutal-sm"
+              >
+                <i class="fas fa-users mr-3 text-lg"></i>
+                <span class="font-bold">Users</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Content Area -->
+      <div class="flex-1 lg:ml-64">
+        <!-- Top Navbar -->
+        <header class="bg-white border-b-4 border-black shadow-brutal-sm">
+          <div class="px-6 py-4">
+            <div class="flex items-center justify-between">
+              <!-- Mobile menu button -->
+              <button
+                id="mobile-menu-button"
+                class="lg:hidden bg-primary text-white p-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200"
+              >
+                <i class="fas fa-bars text-lg"></i>
+              </button>
+
+              <!-- Page Title -->
+              <h1 class="text-2xl font-black text-dark">CHARTS & ANALYTICS</h1>
+
+              <!-- Back Button -->
+              <a
+                href="../index.html"
+                class="bg-secondary text-white px-4 py-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200 font-bold"
+              >
+                <i class="fas fa-arrow-left mr-2"></i>
+                BACK TO DASHBOARD
+              </a>
+            </div>
+          </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="p-6">
+          <!-- Chart Controls -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <button
+              id="refreshCharts"
+              class="bg-primary text-white py-3 px-4 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black transition-all duration-300 hover:-translate-y-2"
+            >
+              <i class="fas fa-sync-alt mr-2"></i>
+              REFRESH DATA
+            </button>
+            <button
+              id="exportCharts"
+              class="bg-secondary text-white py-3 px-4 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black transition-all duration-300 hover:-translate-y-2"
+            >
+              <i class="fas fa-download mr-2"></i>
+              EXPORT
+            </button>
+            <button
+              id="fullscreenMode"
+              class="bg-warning text-white py-3 px-4 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black transition-all duration-300 hover:-translate-y-2"
+            >
+              <i class="fas fa-expand mr-2"></i>
+              FULLSCREEN
+            </button>
+            <button
+              id="settingsMode"
+              class="bg-accent text-white py-3 px-4 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black transition-all duration-300 hover:-translate-y-2"
+            >
+              <i class="fas fa-cog mr-2"></i>
+              SETTINGS
+            </button>
+          </div>
+
+          <!-- Revenue & Sales Charts -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Line Chart -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal"
+            >
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="text-2xl font-black text-dark">MONTHLY REVENUE</h3>
+                <span
+                  class="bg-primary text-white px-3 py-1 rounded-lg border-2 border-black text-sm font-bold"
+                  >TRENDING UP</span
+                >
+              </div>
+              <canvas id="lineChart" height="300"></canvas>
+            </div>
+
+            <!-- Bar Chart -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal"
+            >
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="text-2xl font-black text-dark">SALES BY CATEGORY</h3>
+                <span
+                  class="bg-success text-white px-3 py-1 rounded-lg border-2 border-black text-sm font-bold"
+                  >PERFORMING WELL</span
+                >
+              </div>
+              <canvas id="barChart" height="300"></canvas>
+            </div>
+          </div>
+
+          <!-- Analytics Charts -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Pie Chart -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal"
+            >
+              <h3 class="text-2xl font-black text-dark mb-4">
+                TRAFFIC SOURCES
+              </h3>
+              <canvas id="pieChart" height="250"></canvas>
+            </div>
+
+            <!-- Doughnut Chart -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal"
+            >
+              <h3 class="text-2xl font-black text-dark mb-4">DEVICE USAGE</h3>
+              <canvas id="doughnutChart" height="250"></canvas>
+            </div>
+
+            <!-- Radar Chart -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal"
+            >
+              <h3 class="text-2xl font-black text-dark mb-4">
+                PERFORMANCE METRICS
+              </h3>
+              <canvas id="radarChart" height="250"></canvas>
+            </div>
+          </div>
+
+          <!-- Advanced Charts -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Area Chart -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal"
+            >
+              <h3 class="text-2xl font-black text-dark mb-4">USER GROWTH</h3>
+              <canvas id="areaChart" height="300"></canvas>
+            </div>
+
+            <!-- Mixed Chart -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal"
+            >
+              <h3 class="text-2xl font-black text-dark mb-4">
+                REVENUE VS ORDERS
+              </h3>
+              <canvas id="mixedChart" height="300"></canvas>
+            </div>
+          </div>
+
+          <!-- Performance Stats -->
+          <div
+            class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal"
+          >
+            <h3 class="text-2xl font-black text-dark mb-6">
+              REAL-TIME STATISTICS
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+              <div class="text-center">
+                <div
+                  class="bg-primary p-4 rounded-lg border-3 border-black inline-block mb-3"
+                >
+                  <i class="fas fa-eye text-3xl text-white"></i>
+                </div>
+                <p class="text-lg font-black text-dark">Page Views</p>
+                <p class="text-3xl font-black text-primary" id="pageViews">
+                  45,678
+                </p>
+              </div>
+
+              <div class="text-center">
+                <div
+                  class="bg-secondary p-4 rounded-lg border-3 border-black inline-block mb-3"
+                >
+                  <i class="fas fa-users text-3xl text-white"></i>
+                </div>
+                <p class="text-lg font-black text-dark">Active Users</p>
+                <p class="text-3xl font-black text-secondary" id="activeUsers">
+                  1,234
+                </p>
+              </div>
+
+              <div class="text-center">
+                <div
+                  class="bg-warning p-4 rounded-lg border-3 border-black inline-block mb-3"
+                >
+                  <i class="fas fa-shopping-cart text-3xl text-white"></i>
+                </div>
+                <p class="text-lg font-black text-dark">Conversions</p>
+                <p class="text-3xl font-black text-warning" id="conversions">
+                  567
+                </p>
+              </div>
+
+              <div class="text-center">
+                <div
+                  class="bg-accent p-4 rounded-lg border-3 border-black inline-block mb-3"
+                >
+                  <i class="fas fa-dollar-sign text-3xl text-white"></i>
+                </div>
+                <p class="text-lg font-black text-dark">Revenue</p>
+                <p class="text-3xl font-black text-accent" id="realtimeRevenue">
+                  $23,456
+                </p>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div
+      id="sidebar-overlay"
+      class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden"
+    ></div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.28/dist/sweetalert2.all.min.js"></script>
+
+    <!-- Custom JavaScript for Charts Page -->
+    <script>
+      $(document).ready(function () {
+        // Mobile sidebar functionality
+        const $sidebar = $("#sidebar");
+        const $sidebarOverlay = $("#sidebar-overlay");
+        const $mobileMenuButton = $("#mobile-menu-button");
+
+        $mobileMenuButton.on("click", function () {
+          $sidebar.toggleClass("-translate-x-full");
+          $sidebarOverlay.toggleClass("hidden");
+        });
+
+        $sidebarOverlay.on("click", function () {
+          $sidebar.addClass("-translate-x-full");
+          $sidebarOverlay.addClass("hidden");
+        });
+
+        // Chart.js common options
+        const commonOptions = {
+          responsive: true,
+          maintainAspectRatio: true,
+          aspectRatio: 1.8, // FIXED: Control chart height-to-width ratio
+          plugins: {
+            legend: {
+              labels: {
+                font: {
+                  family: "Space Grotesk",
+                  weight: "bold",
+                },
+              },
+            },
+            tooltip: {
+              backgroundColor: "#FFFFFF",
+              titleColor: "#2D3748",
+              bodyColor: "#2D3748",
+              borderColor: "#000000",
+              borderWidth: 3,
+              cornerRadius: 8,
+              titleFont: {
+                family: "Space Grotesk",
+                weight: "bold",
+              },
+              bodyFont: {
+                family: "Space Grotesk",
+                weight: "bold",
+              },
+            },
+          },
+          animation: {
+            duration: 1500,
+            easing: "easeOutQuart",
+          },
+        };
+
+        // Tambahkan commonScales untuk digunakan pada chart yang membutuhkan scale configuration
+        const commonScales = {
+          y: {
+            beginAtZero: true,
+            grid: {
+              color: "rgba(0, 0, 0, 0.1)",
+              lineWidth: 1,
+            },
+            border: {
+              color: "#000000",
+              width: 3,
+            },
+            ticks: {
+              font: {
+                family: "Space Grotesk",
+                weight: "bold",
+              },
+              maxTicksLimit: 6,
+            },
+          },
+          x: {
+            grid: {
+              display: false,
+            },
+            border: {
+              color: "#000000",
+              width: 3,
+            },
+            ticks: {
+              font: {
+                family: "Space Grotesk",
+                weight: "bold",
+              },
+            },
+          },
+        };
+
+        // Line Chart
+        const lineCtx = document.getElementById("lineChart").getContext("2d");
+        new Chart(lineCtx, {
+          type: "line",
+          data: {
+            labels: [
+              "Jan",
+              "Feb",
+              "Mar",
+              "Apr",
+              "May",
+              "Jun",
+              "Jul",
+              "Aug",
+              "Sep",
+              "Oct",
+              "Nov",
+              "Dec",
+            ],
+            datasets: [
+              {
+                label: "Revenue ($)",
+                data: [
+                  15000, 22000, 18000, 30000, 25000, 35000, 32000, 42000, 38000,
+                  45000, 41000, 50000,
+                ],
+                borderColor: "#FF6B6B",
+                backgroundColor: "rgba(255, 107, 107, 0.1)",
+                borderWidth: 4,
+                tension: 0.4,
+                pointBackgroundColor: "#FF6B6B",
+                pointBorderColor: "#000000",
+                pointBorderWidth: 3,
+                pointRadius: 6,
+              },
+            ],
+          },
+          options: {
+            ...commonOptions,
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: "#000000", lineWidth: 2 },
+                ticks: {
+                  font: { family: "Space Grotesk", weight: "bold" },
+                  callback: function (value) {
+                    return "$" + value.toLocaleString();
+                  },
+                },
+              },
+              x: {
+                grid: { color: "#000000", lineWidth: 2 },
+                ticks: { font: { family: "Space Grotesk", weight: "bold" } },
+              },
+            },
+          },
+        });
+
+        // Bar Chart
+        const barCtx = document.getElementById("barChart").getContext("2d");
+        new Chart(barCtx, {
+          type: "bar",
+          data: {
+            labels: [
+              "Electronics",
+              "Clothing",
+              "Books",
+              "Sports",
+              "Home",
+              "Beauty",
+            ],
+            datasets: [
+              {
+                label: "Sales",
+                data: [120, 190, 300, 50, 200, 150],
+                backgroundColor: [
+                  "#FF6B6B",
+                  "#4ECDC4",
+                  "#45B7D1",
+                  "#FFA726",
+                  "#66BB6A",
+                  "#EF5350",
+                ],
+                borderColor: "#000000",
+                borderWidth: 3,
+              },
+            ],
+          },
+          options: {
+            ...commonOptions,
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: "#000000", lineWidth: 2 },
+                ticks: { font: { family: "Space Grotesk", weight: "bold" } },
+              },
+              x: {
+                grid: { color: "#000000", lineWidth: 2 },
+                ticks: { font: { family: "Space Grotesk", weight: "bold" } },
+              },
+            },
+          },
+        });
+
+        // Pie Chart
+        const pieCtx = document.getElementById("pieChart").getContext("2d");
+        new Chart(pieCtx, {
+          type: "pie",
+          data: {
+            labels: [
+              "Organic Search",
+              "Social Media",
+              "Direct",
+              "Email",
+              "Ads",
+            ],
+            datasets: [
+              {
+                data: [40, 25, 20, 10, 5],
+                backgroundColor: [
+                  "#FF6B6B",
+                  "#4ECDC4",
+                  "#45B7D1",
+                  "#FFA726",
+                  "#66BB6A",
+                ],
+                borderColor: "#000000",
+                borderWidth: 3,
+              },
+            ],
+          },
+          options: commonOptions,
+        });
+
+        // Doughnut Chart
+        const doughnutCtx = document
+          .getElementById("doughnutChart")
+          .getContext("2d");
+        new Chart(doughnutCtx, {
+          type: "doughnut",
+          data: {
+            labels: ["Desktop", "Mobile", "Tablet"],
+            datasets: [
+              {
+                data: [60, 35, 5],
+                backgroundColor: ["#FF6B6B", "#4ECDC4", "#45B7D1"],
+                borderColor: "#000000",
+                borderWidth: 3,
+              },
+            ],
+          },
+          options: commonOptions,
+        });
+
+        // Radar Chart
+        const radarCtx = document.getElementById("radarChart").getContext("2d");
+        new Chart(radarCtx, {
+          type: "radar",
+          data: {
+            labels: [
+              "Speed",
+              "Security",
+              "Usability",
+              "Features",
+              "Support",
+              "Design",
+            ],
+            datasets: [
+              {
+                label: "Our Product",
+                data: [90, 85, 95, 80, 88, 92],
+                borderColor: "#FF6B6B",
+                backgroundColor: "rgba(255, 107, 107, 0.2)",
+                borderWidth: 3,
+                pointBackgroundColor: "#FF6B6B",
+                pointBorderColor: "#000000",
+                pointBorderWidth: 2,
+              },
+              {
+                label: "Competitor",
+                data: [70, 75, 80, 85, 70, 75],
+                borderColor: "#4ECDC4",
+                backgroundColor: "rgba(78, 205, 196, 0.2)",
+                borderWidth: 3,
+                pointBackgroundColor: "#4ECDC4",
+                pointBorderColor: "#000000",
+                pointBorderWidth: 2,
+              },
+            ],
+          },
+          options: {
+            ...commonOptions,
+            scales: {
+              r: {
+                beginAtZero: true,
+                max: 100,
+                grid: { color: "#000000", lineWidth: 2 },
+                ticks: { font: { family: "Space Grotesk", weight: "bold" } },
+              },
+            },
+          },
+        });
+
+        // Area Chart
+        const areaCtx = document.getElementById("areaChart").getContext("2d");
+        new Chart(areaCtx, {
+          type: "line",
+          data: {
+            labels: [
+              "Week 1",
+              "Week 2",
+              "Week 3",
+              "Week 4",
+              "Week 5",
+              "Week 6",
+            ],
+            datasets: [
+              {
+                label: "New Users",
+                data: [500, 800, 1200, 900, 1500, 1800],
+                borderColor: "#4ECDC4",
+                backgroundColor: "rgba(78, 205, 196, 0.3)",
+                borderWidth: 4,
+                fill: true,
+                tension: 0.4,
+              },
+            ],
+          },
+          options: {
+            ...commonOptions,
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: "#000000", lineWidth: 2 },
+                ticks: { font: { family: "Space Grotesk", weight: "bold" } },
+              },
+              x: {
+                grid: { color: "#000000", lineWidth: 2 },
+                ticks: { font: { family: "Space Grotesk", weight: "bold" } },
+              },
+            },
+          },
+        });
+
+        // Mixed Chart
+        const mixedCtx = document.getElementById("mixedChart").getContext("2d");
+        new Chart(mixedCtx, {
+          type: "bar",
+          data: {
+            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+            datasets: [
+              {
+                type: "line",
+                label: "Revenue",
+                data: [20000, 25000, 22000, 30000, 28000, 35000],
+                borderColor: "#FF6B6B",
+                backgroundColor: "rgba(255, 107, 107, 0.1)",
+                borderWidth: 4,
+                yAxisID: "y1",
+              },
+              {
+                type: "bar",
+                label: "Orders",
+                data: [150, 200, 180, 250, 220, 280],
+                backgroundColor: "#4ECDC4",
+                borderColor: "#000000",
+                borderWidth: 3,
+                yAxisID: "y",
+              },
+            ],
+          },
+          options: {
+            ...commonOptions,
+            scales: {
+              y: {
+                type: "linear",
+                display: true,
+                position: "left",
+                grid: { color: "#000000", lineWidth: 2 },
+                ticks: { font: { family: "Space Grotesk", weight: "bold" } },
+              },
+              y1: {
+                type: "linear",
+                display: true,
+                position: "right",
+                grid: { drawOnChartArea: false },
+                ticks: {
+                  font: { family: "Space Grotesk", weight: "bold" },
+                  callback: function (value) {
+                    return "$" + value.toLocaleString();
+                  },
+                },
+              },
+              x: {
+                grid: { color: "#000000", lineWidth: 2 },
+                ticks: { font: { family: "Space Grotesk", weight: "bold" } },
+              },
+            },
+          },
+        });
+
+        // Chart Controls
+        $("#refreshCharts").on("click", function () {
+          Swal.fire({
+            icon: "success",
+            title: "CHARTS REFRESHED!",
+            text: "All chart data has been updated with the latest information.",
+            timer: 2000,
+          });
+        });
+
+        $("#exportCharts").on("click", function () {
+          Swal.fire({
+            title: "EXPORT CHARTS",
+            text: "Choose export format:",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "PDF",
+            cancelButtonText: "PNG",
+          });
+        });
+
+        $("#fullscreenMode").on("click", function () {
+          if (document.fullscreenElement) {
+            document.exitFullscreen();
+          } else {
+            document.documentElement.requestFullscreen();
+          }
+        });
+
+        $("#settingsMode").on("click", function () {
+          Swal.fire({
+            title: "CHART SETTINGS",
+            html: `
+                        <div class="text-left">
+                            <label class="block font-bold mb-2">Theme:</label>
+                            <select class="w-full p-2 border-3 border-black rounded-lg mb-4">
+                                <option>NeoBrutalism</option>
+                                <option>Dark Mode</option>
+                                <option>Minimal</option>
+                            </select>
+                            <label class="block font-bold mb-2">Animation Speed:</label>
+                            <input type="range" class="w-full mb-4" min="0" max="2000" value="1000">
+                            <label class="block font-bold mb-2">Auto Refresh:</label>
+                            <input type="checkbox" class="mr-2"> Enable auto refresh
+                        </div>
+                    `,
+            confirmButtonText: "APPLY SETTINGS",
+          });
+        });
+
+        // Real-time stats animation
+        function animateStats() {
+          const stats = [
+            { id: "pageViews", base: 45000, variance: 1000 },
+            { id: "activeUsers", base: 1200, variance: 100 },
+            { id: "conversions", base: 560, variance: 50 },
+            { id: "realtimeRevenue", base: 23000, variance: 500, prefix: "$" },
+          ];
+
+          stats.forEach((stat) => {
+            const element = document.getElementById(stat.id);
+            const newValue =
+              stat.base + Math.floor(Math.random() * stat.variance);
+            const prefix = stat.prefix || "";
+            element.textContent = prefix + newValue.toLocaleString();
+          });
+        }
+
+        // Update stats every 5 seconds
+        setInterval(animateStats, 5000);
+      });
+    </script>
+  </body>
+</html>

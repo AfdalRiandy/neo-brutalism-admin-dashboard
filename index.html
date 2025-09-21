@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeoBrutalism Admin Dashboard</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+
+    <!-- Font Awesome Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Local CSS -->
+    <link href="dist/output.css" rel="stylesheet" />
+
+    <!-- DataTables CSS -->
+    <link
+      href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.datatables.net/1.13.6/css/dataTables.tailwindcss.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- SweetAlert2 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.28/dist/sweetalert2.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-neutral-50 min-h-screen font-bold">
+    <!-- Main Container -->
+    <div class="flex min-h-screen">
+      <!-- Sidebar -->
+      <aside
+        id="sidebar"
+        class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r-4 border-black shadow-brutal transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out"
+      >
+        <div
+          class="flex items-center justify-center h-20 border-b-4 border-black bg-primary"
+        >
+          <h1 class="text-2xl font-black text-white">NEOBRUTALIST</h1>
+        </div>
+
+        <!-- Ganti bagian sidebar navigation dengan kode berikut -->
+
+        <nav class="mt-8">
+          <ul class="space-y-2 px-4">
+            <li>
+              <a
+                href="index.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black bg-pastel-pink border-2 border-black shadow-brutal-sm rounded-lg"
+              >
+                <i class="fas fa-tachometer-alt mr-3 text-lg"></i>
+                <span class="font-bold">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="pages/tables.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black hover:bg-pastel-green transition-all duration-200 rounded-lg border-2 border-transparent hover:border-black hover:shadow-brutal-sm"
+              >
+                <i class="fas fa-table mr-3 text-lg"></i>
+                <span class="font-bold">Data Tables</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="pages/charts.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black hover:bg-pastel-yellow transition-all duration-200 rounded-lg border-2 border-transparent hover:border-black hover:shadow-brutal-sm"
+              >
+                <i class="fas fa-chart-bar mr-3 text-lg"></i>
+                <span class="font-bold">Charts</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="pages/users.html"
+                class="sidebar-link flex items-center px-4 py-3 text-black hover:bg-secondary transition-all duration-200 rounded-lg border-2 border-transparent hover:border-black hover:shadow-brutal-sm"
+              >
+                <i class="fas fa-users mr-3 text-lg"></i>
+                <span class="font-bold">Users</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Content Area -->
+      <div class="flex-1 lg:ml-64">
+        <!-- Top Navbar -->
+        <header class="bg-white border-b-4 border-black shadow-brutal-sm">
+          <div class="px-6 py-4">
+            <div class="flex items-center justify-between">
+              <!-- Mobile menu button -->
+              <button
+                id="mobile-menu-button"
+                class="lg:hidden bg-primary text-white p-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200"
+              >
+                <i class="fas fa-bars text-lg"></i>
+              </button>
+
+              <!-- Search Bar -->
+              <div class="hidden md:flex flex-1 max-w-md mx-4">
+                <div class="relative w-full">
+                  <input
+                    type="text"
+                    placeholder="Search anything..."
+                    class="w-full px-4 py-2 pl-10 border-3 border-black rounded-lg shadow-brutal-sm focus:shadow-none focus:outline-none transition-all duration-200"
+                  />
+                  <i
+                    class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500"
+                  ></i>
+                </div>
+              </div>
+
+              <!-- User Menu -->
+              <div class="flex items-center space-x-4">
+                <!-- Notifications -->
+                <button
+                  class="relative bg-warning text-white p-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200"
+                >
+                  <i class="fas fa-bell text-lg"></i>
+                  <span
+                    class="absolute -top-2 -right-2 bg-danger text-white text-xs rounded-full h-5 w-5 flex items-center justify-center border-2 border-black"
+                    >3</span
+                  >
+                </button>
+
+                <!-- Messages -->
+                <button
+                  class="relative bg-secondary text-white p-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200"
+                >
+                  <i class="fas fa-envelope text-lg"></i>
+                  <span
+                    class="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center border-2 border-black"
+                    >5</span
+                  >
+                </button>
+
+                <!-- User Profile -->
+                <div class="relative">
+                  <button
+                    id="user-menu-button"
+                    class="flex items-center space-x-3 bg-accent text-white px-4 py-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200"
+                  >
+                    <img
+                      src="https://via.placeholder.com/32x32/4ECDC4/FFFFFF?text=U"
+                      alt="User"
+                      class="w-8 h-8 rounded-full border-2 border-black"
+                    />
+                    <span class="font-bold">John Doe</span>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+
+                  <!-- Dropdown Menu -->
+                  <div
+                    id="user-dropdown"
+                    class="hidden absolute right-0 mt-2 w-48 bg-white border-3 border-black rounded-lg shadow-brutal z-50"
+                  >
+                    <a
+                      href="#"
+                      class="block px-4 py-3 text-black hover:bg-pastel-pink border-b-2 border-black transition-colors duration-200"
+                    >
+                      <i class="fas fa-user mr-2"></i>Profile
+                    </a>
+                    <a
+                      href="#"
+                      class="block px-4 py-3 text-black hover:bg-pastel-green border-b-2 border-black transition-colors duration-200"
+                    >
+                      <i class="fas fa-cog mr-2"></i>Settings
+                    </a>
+                    <a
+                      href="#"
+                      class="block px-4 py-3 text-black hover:bg-pastel-yellow transition-colors duration-200"
+                    >
+                      <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="p-6">
+          <!-- Page Header -->
+          <div class="mb-8">
+            <h1 class="text-4xl font-black text-dark mb-2">
+              Dashboard Overview
+            </h1>
+            <p class="text-gray-600 font-bold">
+              Welcome back! Here's what's happening with your admin panel.
+            </p>
+          </div>
+
+          <!-- Stats Cards -->
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"
+          >
+            <!-- Total Users Card -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-bold text-gray-600 uppercase">
+                    Total Users
+                  </p>
+                  <p class="text-3xl font-black text-dark">12,456</p>
+                  <p class="text-sm text-success font-bold">
+                    <i class="fas fa-arrow-up mr-1"></i>
+                    +12% from last month
+                  </p>
+                </div>
+                <div class="bg-primary p-4 rounded-lg border-3 border-black">
+                  <i class="fas fa-users text-2xl text-white"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Revenue Card -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-bold text-gray-600 uppercase">
+                    Revenue
+                  </p>
+                  <p class="text-3xl font-black text-dark">$89,432</p>
+                  <p class="text-sm text-success font-bold">
+                    <i class="fas fa-arrow-up mr-1"></i>
+                    +8% from last month
+                  </p>
+                </div>
+                <div class="bg-secondary p-4 rounded-lg border-3 border-black">
+                  <i class="fas fa-dollar-sign text-2xl text-white"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Orders Card -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-bold text-gray-600 uppercase">
+                    Orders
+                  </p>
+                  <p class="text-3xl font-black text-dark">2,847</p>
+                  <p class="text-sm text-danger font-bold">
+                    <i class="fas fa-arrow-down mr-1"></i>
+                    -3% from last month
+                  </p>
+                </div>
+                <div class="bg-warning p-4 rounded-lg border-3 border-black">
+                  <i class="fas fa-shopping-cart text-2xl text-white"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Performance Card -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-bold text-gray-600 uppercase">
+                    Performance
+                  </p>
+                  <p class="text-3xl font-black text-dark">94.5%</p>
+                  <p class="text-sm text-success font-bold">
+                    <i class="fas fa-arrow-up mr-1"></i>
+                    +2% from last month
+                  </p>
+                </div>
+                <div class="bg-accent p-4 rounded-lg border-3 border-black">
+                  <i class="fas fa-chart-line text-2xl text-white"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Section -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Revenue Chart -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal"
+            >
+              <h3 class="text-2xl font-black text-dark mb-4">
+                Revenue Overview
+              </h3>
+              <div
+                class="chart-container"
+                style="position: relative; height: 300px"
+              >
+                <canvas id="revenueChart"></canvas>
+              </div>
+            </div>
+
+            <!-- User Analytics Chart -->
+            <div
+              class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal"
+            >
+              <h3 class="text-2xl font-black text-dark mb-4">User Analytics</h3>
+              <div
+                class="chart-container"
+                style="position: relative; height: 300px"
+              >
+                <canvas id="userChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data Table Section - Recent Orders -->
+          <div
+            class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal mb-8"
+          >
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-2xl font-black text-dark">RECENT ORDERS</h3>
+              <div class="flex gap-2">
+                <button
+                  id="refreshTable"
+                  class="bg-secondary text-white px-3 py-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200 text-sm font-bold"
+                >
+                  <i class="fas fa-sync-alt mr-1"></i> REFRESH
+                </button>
+                <a
+                  href="pages/tables.html"
+                  class="bg-primary text-white px-3 py-2 rounded-lg border-2 border-black shadow-brutal-sm hover:shadow-none transition-all duration-200 text-sm font-bold"
+                >
+                  <i class="fas fa-table mr-1"></i> VIEW ALL
+                </a>
+              </div>
+            </div>
+
+            <div class="neobrutalism-table-container">
+              <table id="ordersTable" class="display w-full stripe hover">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Product</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Data will be populated by DataTables -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Action Buttons Section -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <button
+              id="successAlert"
+              class="bg-success text-white py-4 px-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black text-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <i class="fas fa-check mr-2"></i>
+              Success Alert
+            </button>
+
+            <button
+              id="warningAlert"
+              class="bg-warning text-white py-4 px-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black text-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <i class="fas fa-exclamation-triangle mr-2"></i>
+              Warning Alert
+            </button>
+
+            <button
+              id="errorAlert"
+              class="bg-danger text-white py-4 px-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black text-lg transition-all duration-300 hover:-translate-y-2"
+            >
+              <i class="fas fa-times mr-2"></i>
+              Error Alert
+            </button>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div
+      id="sidebar-overlay"
+      class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden"
+    ></div>
+
+    <!-- JavaScript Libraries -->
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.tailwindcss.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.28/dist/sweetalert2.all.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="js/neobrutalism.js"></script>
+  </body>
+</html>

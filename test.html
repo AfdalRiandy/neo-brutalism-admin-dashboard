@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Test - NeoBrutalism</title>
+    <link href="dist/output.css" rel="stylesheet" />
+  </head>
+  <body class="bg-pastel-blue p-8">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-4xl font-black text-dark mb-8">CSS Test Page</h1>
+
+      <!-- Test Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div
+          class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal"
+        >
+          <h3 class="text-xl font-black text-primary mb-2">Primary Card</h3>
+          <p class="text-gray-600 font-bold">
+            Testing primary color and styling
+          </p>
+        </div>
+
+        <div
+          class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal"
+        >
+          <h3 class="text-xl font-black text-secondary mb-2">Secondary Card</h3>
+          <p class="text-gray-600 font-bold">
+            Testing secondary color and styling
+          </p>
+        </div>
+
+        <div
+          class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal"
+        >
+          <h3 class="text-xl font-black text-accent mb-2">Accent Card</h3>
+          <p class="text-gray-600 font-bold">
+            Testing accent color and styling
+          </p>
+        </div>
+      </div>
+
+      <!-- Test Buttons -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+        <button
+          class="bg-primary text-white py-3 px-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black transition-all duration-300"
+        >
+          Primary Button
+        </button>
+
+        <button
+          class="bg-secondary text-white py-3 px-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black transition-all duration-300"
+        >
+          Secondary Button
+        </button>
+
+        <button
+          class="bg-warning text-white py-3 px-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black transition-all duration-300"
+        >
+          Warning Button
+        </button>
+
+        <button
+          class="bg-success text-white py-3 px-6 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black transition-all duration-300"
+        >
+          Success Button
+        </button>
+      </div>
+
+      <!-- Test Form -->
+      <div
+        class="bg-white p-6 rounded-lg border-4 border-black shadow-brutal mb-8"
+      >
+        <h3 class="text-2xl font-black text-dark mb-4">Form Test</h3>
+        <div class="space-y-4">
+          <input
+            type="text"
+            placeholder="Test Input"
+            class="w-full px-4 py-3 border-3 border-black rounded-lg shadow-brutal-sm focus:shadow-none focus:outline-none transition-all duration-200"
+          />
+
+          <textarea
+            placeholder="Test Textarea"
+            rows="3"
+            class="w-full px-4 py-3 border-3 border-black rounded-lg shadow-brutal-sm focus:shadow-none focus:outline-none transition-all duration-200"
+          ></textarea>
+
+          <button
+            class="bg-accent text-white py-3 px-8 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black transition-all duration-300"
+          >
+            Submit Test
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Message -->
+      <div
+        class="bg-pastel-green p-6 rounded-lg border-4 border-black shadow-brutal"
+      >
+        <h3 class="text-xl font-black text-success mb-2">✅ CSS Test Status</h3>
+        <p class="text-gray-700 font-bold">
+          Jika Anda bisa melihat styling yang rapi dengan borders hitam tebal,
+          shadows brutal, dan warna-warna yang sesuai, maka CSS sudah bekerja
+          dengan baik!
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="mt-8 text-center">
+        <a
+          href="index.html"
+          class="bg-dark text-white py-3 px-8 rounded-lg border-4 border-black shadow-brutal hover:shadow-brutal-lg font-black transition-all duration-300 inline-block"
+        >
+          Kembali ke Dashboard
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

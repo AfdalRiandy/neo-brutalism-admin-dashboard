@@ -1,0 +1,21 @@
+{
+  "name": "neobrutalism-admin",
+  "version": "1.0.0",
+  "description": "NeoBrutalism Admin Dashboard",
+  "scripts": {
+    "dev": "tailwindcss -i ./css/main.css -o ./dist/output.css --watch",
+    "build": "tailwindcss -i ./css/main.css -o ./dist/output.css --minify"
+  },
+  "keywords": [
+    "dashboard",
+    "admin",
+    "neobrutalism"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.31",
+    "tailwindcss": "^3.3.5"
+  }
+}
